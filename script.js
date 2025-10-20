@@ -39,3 +39,22 @@ const startCount = (el) => {
     }
   }, 2000 / nums);
 };
+
+// Smooth scrolling for navigation links
+document.querySelectorAll('.navigation a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const targetId = this.getAttribute('href');
+    
+    // Skip if it's just "#" (for cart icon)
+    if (targetId === '#') return;
+    
+    const targetSection = document.querySelector(targetId);
+    if (targetSection) {
+      targetSection.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  });
+});
